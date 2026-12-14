@@ -17,23 +17,23 @@
 | 서버 포트 | 8040 |
 | 메모리 · GPU | 확인하지 않았다 — 이 작업은 둘에 기대지 않는다 |
 
-가상환경은 활성화하지 않고 Python을 경로로 부른다(PowerShell 표기, Git Bash는 `.venv/Scripts/python.exe`).
+가상환경은 활성화하지 않고 Python을 경로로 부른다(PowerShell 표기, Git Bash는 `.venv312/Scripts/python.exe`).
 
 | 하는 일 | 명령 |
 |---|---|
-| 서버 | `.\.venv\Scripts\python.exe manage.py runserver 8040` → http://127.0.0.1:8040/ |
-| 테스트(전체) | `.\.venv\Scripts\python.exe manage.py test tests --testrunner tests.runner.SnapshotRunner` (목표 판은 `.venv312`) |
-| 테스트(선별) | `.\.venv\Scripts\python.exe manage.py test tests.<모듈>.<클래스> --testrunner tests.runner.SnapshotRunner` — 고를 클래스는 `notes/FEATURE_MAP.md` |
-| 경고까지 보며 테스트 | `.\.venv\Scripts\python.exe -Wa manage.py test tests --testrunner tests.runner.SnapshotRunner` |
-| Django 점검 | `.\.venv\Scripts\python.exe manage.py check` |
-| 빠진 마이그레이션 | `.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run` |
+| 서버 | `.\.venv312\Scripts\python.exe manage.py runserver 8040` → http://127.0.0.1:8040/ |
+| 테스트(전체) | `.\.venv312\Scripts\python.exe manage.py test tests --testrunner tests.runner.SnapshotRunner` |
+| 테스트(선별) | `.\.venv312\Scripts\python.exe manage.py test tests.<모듈>.<클래스> --testrunner tests.runner.SnapshotRunner` — 고를 클래스는 `notes/FEATURE_MAP.md` |
+| 경고까지 보며 테스트 | `.\.venv312\Scripts\python.exe -Wa manage.py test tests --testrunner tests.runner.SnapshotRunner` |
+| Django 점검 | `.\.venv312\Scripts\python.exe manage.py check` |
+| 빠진 마이그레이션 | `.\.venv312\Scripts\python.exe manage.py makemigrations --check --dry-run` |
 | DB 복사 · 되돌리기 | `Copy-Item bakerydemodb ..\bakerydemodb.before` · `Copy-Item ..\bakerydemodb.before bakerydemodb -Force` |
 | git 조회 | `git status` · `git diff` · `git log --oneline` · `git tag` |
-| ID · 매핑 검사 | `.\.venv\Scripts\python.exe harness\check_ids.py` (`[ID] 통과`가 나와야 한다) |
+| ID · 매핑 검사 | `.\.venv312\Scripts\python.exe harness\check_ids.py` (`[ID] 통과`가 나와야 한다) |
 | 완료 기준 | `harness/CONTRACT.md` 「완료 기준」의 명령 |
 
 - 검사 명령은 한 줄에 하나씩 실행한다. `;` · `&&`로 이어 붙이지 않는다.
-- 올린 뒤에는 위 명령의 `.venv`를 `.venv312`로 바꾼다.
+- 위 명령은 모두 목표 가상환경 `.venv312` 기준이다(S4에서 바꿨다). 원본 `.venv`는 건드리지 않는다.
 
 ## 1. 현황 · 문제 · 목표
 
