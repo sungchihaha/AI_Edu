@@ -199,4 +199,16 @@ S0 ──► S1 ──► S2 ──► S3 ──► S4
 
 ## 8. 실행 기록
 
-(아직 없음 — S0부터 채운다)
+### S0 실행 기록 — 2026-12-14
+- 계획 승인: 사람 (「S0 진행해」, 같은 세션에서 진행 — 새 세션은 아직 켜지 않음)
+- 바꾼 파일: 없음(코드 변경 없음). 저장소 밖에 `..\bakerydemodb.before` · `..\media.before\`(파일 399개, 26MB) · `..\pip-before.txt`(40줄: wagtail 2.16.3 · django 4.0.10 · pillow 9.5.0)
+- 권한 확인: **deny 미적용 확인** — deny 대상인 `git push --dry-run origin main`이 막히지 않고 실행됐다(`Everything up-to-date`, 보낸 것 없음). 이 세션은 시작 뒤 만든 `.claude/settings.json`을 읽지 않는다(H8 · D15). `/permissions` 확인은 새 세션에서만 가능 → **미완료**
+- 서버: 8040에 남아 있던 서버(앞서 Claude가 켠 `runserver 8040 --noreload` — TaskStop이 껍데기 프로세스만 멈췄다)를 사람 승인으로 종료(PID 20516 · 18328) → 포트 닫힘 확인
+- 백업 검증: sha256 `cd506454…f661` — `bakerydemodb` = `..\bakerydemodb.before` = `tests/data/baseline.sqlite3`. media 파일 수 399 = 399
+- 전체 회귀(원본 `.venv`): `Ran 29 tests in 4.516s` · `OK`
+- 통과 · 실패 · 미실행: 29 · 0 · 0
+- 기능 보존: 깨진 기능 없음(코드 변경 없음)
+- 리뷰: 생략 — 코드 diff 없음
+- 판단: D16
+- 잔여 위험: 이 세션에서 S1을 이어 하면 설치 · 가상환경 · 커밋에 확인 창이 뜨지 않는다
+- 커밋: 이 기록과 함께 (아래)
