@@ -1,0 +1,14 @@
+# 내가 내린 판단 — 한 줄씩, 까닭과 함께
+
+| # | 날짜 | 판단 | 까닭 |
+|---|---|---|---|
+| D1 | 2026-12-14 | `notes/problems.md`의 P1~P10을 모두 채택한다 | 모두 올리기를 막거나 `keep.md`의 기능을 깰 수 있는 줄이다 |
+| D2 | 2026-12-14 | P5: `wagtail.contrib.modeladmin`은 코어의 Snippet ViewSet(`wagtail.snippets`)으로 옮긴다 | 새 패키지 없이 목표 판 지원이 확실하다. 바뀌는 곳은 `base/wagtail_hooks.py` 한 파일이고 관리 화면은 범위 밖이다 |
+| D3 | 2026-12-14 | P8: 화면 JS(jQuery 1.12.4 · bootstrap.js 3.3.7)는 두고 판만 올린다. `wagtailfontawesome`만 판 호환을 확인한다 | 정적 파일이라 Python 판 올리기와 무관하다. 바꾸면 범위가 커지고 ☰ 메뉴를 사람이 다시 봐야 한다 |
+| D4 | 2026-12-14 | 스킬 머리말은 `model: inherit` · `effort: medium`으로 둔다(난도별 라우팅 없음) | 단순하고 일관된다 |
+| D6 | 2026-12-14 | `tests/expected/` 쓰기는 지금 ask(확인 창), 기준점 커밋 · 태그 뒤 deny로 옮긴다 | 원본 출력을 한 번은 써야 하는데 deny는 allow로 풀 수 없다 |
+| D7 | 2026-12-14 | 공개 스킬은 `upgrade-wagtail`만 고정본 그대로 복사해 설치한다(셸 쓰기 금지의 예외) | 판별 릴리스 노트 점검 절차. 커밋 · 테스트 수정 지시는 CLAUDE.md가 이긴다 |
+| D8 | 2026-12-14 | `notes/REFERENCES.md`의 문서를 CLAUDE.md 9절에 매핑하고, Playwright MCP를 프로젝트 범위(`.mcp.json`)로 설치한다. Context7 · 비공식 Wagtail MCP는 쓰지 않는다 | 기준 문서를 고정해 탐색 노이즈를 막는다. 화면 확인을 재현 가능하게 한다 |
+| D9 | 2026-12-14 | 아이콘(`wagtailfontawesome`) 처리는 로드맵에서 정한다 — 올린 뒤 실제로 깨지면 같은 판 FontAwesome CSS를 static에 두고 태그만 바꾸는 쪽이 후보 | 실제로 깨지는지 확인하지 않았다(공식 근거는 「가능성이 크다」까지) |
+| D10 | 2026-12-14 | 하네스 구멍 H3 · H4를 지금 막는다: deny `*-p .venv`(끝), ask `manage.py shell` · `dbshell` · `load_initial_data` · `runserver` | 원본 가상환경 · 실제 DB를 바꾸는 길. 대가로 `pip list -p .venv`는 내가 친다 |
+| D5 | 2026-12-14 | 진행 순서: `notes/REFERENCES.md`(참조 문서 · MCP) → 3부 하네스(권한 파일 → 스킬 → `harness/CONTRACT.md`) | 「추측」 줄을 공식 문서로 확인한 뒤 하네스를 만든다 |
