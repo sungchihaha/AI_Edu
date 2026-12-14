@@ -262,3 +262,11 @@ S0 ──► S1 ──► S2 ──► S3 ──► S4
 - 리뷰: S2 리뷰가 코드 전부를 봤고, S3 · S4는 마이그레이션 2개 · 문서뿐이다
 - 판단: D21 · D22
 - 커밋: 이 단계 커밋
+
+### S4 보완 기록 — 2026-12-14 (검색 2건)
+- 계획 승인: 사람(「실패 고치고 마무리, 커밋 · 푸시」). 기대값 수정은 권한에 막혔다 → 원본 동작 재현(D23)
+- 바꾼 파일: `bakerydemo/search/views.py`(`_legacy_shared_id_matches` 추가, 호출 한 줄)
+- 전체 회귀: `Ran 29 tests` · `OK` (통과 29 · 실패 0 · 건너뜀 0)
+- check: `no issues (0 silenced)` / makemigrations: `No changes detected` / check_ids: `[ID] 통과` / `git diff tests-baseline -- tests harness`: 출력 없음
+- 리뷰: review.md 「S4 보완」 — 필수 수정 0, 참고 반영(SQLite에서만 적용 · FEATURE_MAP 줄 번호)
+- 판단: D23 (D22를 바꿈)

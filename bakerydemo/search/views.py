@@ -1,13 +1,46 @@
 from django.conf import settings
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.db import connection
 from django.shortcuts import render
 
 from wagtail.models import Page
 from wagtail.contrib.search_promotions.models import Query
+from wagtail.search.backends import get_search_backend
+from wagtail.search.index import get_indexed_models
 
 from bakerydemo.blog.models import BlogPage
 from bakerydemo.breads.models import BreadPage
 from bakerydemo.locations.models import LocationPage
+
+
+def _legacy_shared_id_matches(search_query):
+    """
+    REG — keep the search results of the original site (Wagtail 2.16).
+
+    The 2.16 SQLite database search backend matched index entries by object id
+    only, ignoring their content type. So a Blog/Bread/Location page was also
+    returned when a non-page indexed object (an image, a person) with the same
+    id matched the query, e.g. image 39 "Rye Bread" made bread page 39 appear
+    for "bread". Wagtail 8.1 fixed this; this function re-applies the old rule
+    so user-visible results stay the same (notes/decisions.md D23).
+    Delete it (and its call) if the expected results are changed to the new,
+    correct behaviour.
+    """
+    if connection.vendor != 'sqlite':
+        # The 2.16 Postgres / MySQL backends filtered by content type correctly.
+        return []
+    backend = get_search_backend()
+    other_ids = set()
+    for model in get_indexed_models():
+        if issubclass(model, Page):
+            continue
+        other_ids.update(obj.pk for obj in backend.search(search_query, model))
+    if not other_ids:
+        return []
+    ids = []
+    for page_model in (BlogPage, BreadPage, LocationPage):
+        ids += list(page_model.objects.live().filter(pk__in=other_ids).values_list('pk', flat=True))
+    return ids
 
 
 def search(request):
@@ -33,6 +66,7 @@ def search(request):
             location_result_ids = [p.page_ptr.id for p in location_results]
 
             page_ids = blog_page_ids + bread_page_ids + location_result_ids
+            page_ids += _legacy_shared_id_matches(search_query)
             search_results = Page.objects.live().filter(id__in=page_ids)
 
         query = Query.get(search_query)
