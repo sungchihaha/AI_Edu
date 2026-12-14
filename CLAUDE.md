@@ -96,7 +96,7 @@ bakerydemo/                 ← 저장소 맨 위
 | `notes/FEATURE_CHECKLIST.md` | `keep.md`를 ID · 데이터 · 커버리지로 확장(기능 23) | 4부 기능 고정 (완료) |
 | `notes/FEATURE_MAP.md` | 기능 ↔ 코드 ↔ 테스트 매핑 | 아래 「매핑」 |
 | `notes/REFERENCES.md` | 단계별 참조 공식 DOCS · MCP 추천과 추측 줄 검증 | 3부 앞 (초안 완료 — 적용은 내가 정한다) |
-| `notes/ROADMAP.md` | 단계적 수정 로드맵 · 실행 양식 | 테스트 · 매핑 뒤 |
+| `notes/ROADMAP.md` | 단계적 수정 로드맵 S0~S4 · 실행 기록 양식 | 테스트 · 매핑 뒤 (계획 완료 — 실행은 S0부터) |
 | `notes/decisions.md` | 내가 내린 판단과 까닭 | 판단할 때마다 |
 | `notes/analysis.md` | 에러 · 실패 원인 분석(`analyze-cause`가 절을 더한다) | 막힐 때마다 |
 | `notes/review.md` | 단계별 리뷰를 한 파일에 누적 | 단계 끝날 때마다 |
