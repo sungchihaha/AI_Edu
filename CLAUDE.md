@@ -22,9 +22,9 @@
 | 하는 일 | 명령 |
 |---|---|
 | 서버 | `.\.venv\Scripts\python.exe manage.py runserver 8040` → http://127.0.0.1:8040/ |
-| 테스트 | `.\.venv\Scripts\python.exe manage.py test` (목표 판은 `.venv312`) |
-| 테스트(라벨 지정) | `.\.venv\Scripts\python.exe manage.py test <라벨>` |
-| 경고까지 보며 테스트 | `.\.venv\Scripts\python.exe -Wa manage.py test` |
+| 테스트(전체) | `.\.venv\Scripts\python.exe manage.py test tests --testrunner tests.runner.SnapshotRunner` (목표 판은 `.venv312`) |
+| 테스트(선별) | `.\.venv\Scripts\python.exe manage.py test tests.<모듈>.<클래스> --testrunner tests.runner.SnapshotRunner` — 고를 클래스는 `notes/FEATURE_MAP.md` |
+| 경고까지 보며 테스트 | `.\.venv\Scripts\python.exe -Wa manage.py test tests --testrunner tests.runner.SnapshotRunner` |
 | Django 점검 | `.\.venv\Scripts\python.exe manage.py check` |
 | 빠진 마이그레이션 | `.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run` |
 | DB 복사 · 되돌리기 | `Copy-Item bakerydemodb ..\bakerydemodb.before` · `Copy-Item ..\bakerydemodb.before bakerydemodb -Force` |
@@ -93,7 +93,7 @@ bakerydemo/                 ← 저장소 맨 위
 | `notes/keep.md` | 지킬 기능 체크리스트(✔ 확인 · ？ 미확인) | 2부 (완료) |
 | `notes/gap.md` | 차이 분석 — 막는 것 · 깨질 위험(줄마다 근거) | 2부 (완료) |
 | `notes/problems.md` | 풀 문제와 확인 방법(P1~P10 모두 채택) | 2부 (완료) |
-| `notes/FEATURE_CHECKLIST.md` | `keep.md`를 ID · 데이터 · 커버리지로 확장 | 하네스 뒤 |
+| `notes/FEATURE_CHECKLIST.md` | `keep.md`를 ID · 데이터 · 커버리지로 확장(기능 23) | 4부 기능 고정 (완료) |
 | `notes/FEATURE_MAP.md` | 기능 ↔ 코드 ↔ 테스트 매핑 | 아래 「매핑」 |
 | `notes/REFERENCES.md` | 단계별 참조 공식 DOCS · MCP 추천과 추측 줄 검증 | 3부 앞 (초안 완료 — 적용은 내가 정한다) |
 | `notes/ROADMAP.md` | 단계적 수정 로드맵 · 실행 양식 | 테스트 · 매핑 뒤 |

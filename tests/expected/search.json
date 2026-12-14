@@ -1,0 +1,190 @@
+{
+  "results": {
+    "bread": [
+      [
+        "Bagel",
+        "/breads/bagel/"
+      ],
+      [
+        "Black bread",
+        "/breads/black-bread/"
+      ],
+      [
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "The Joy of (Baking) Soda",
+        "/blog/joy-baking-soda/"
+      ],
+      [
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ]
+    ],
+    "baking": [
+      [
+        "Bammy",
+        "/breads/bammy/"
+      ],
+      [
+        "Tracking Wild Yeast",
+        "/blog/wild-yeast/"
+      ],
+      [
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "The Joy of (Baking) Soda",
+        "/blog/joy-baking-soda/"
+      ]
+    ],
+    "the": [
+      [
+        "Tracking Wild Yeast",
+        "/blog/wild-yeast/"
+      ],
+      [
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "The Joy of (Baking) Soda",
+        "/blog/joy-baking-soda/"
+      ],
+      [
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ],
+      [
+        "Desserts with Benefits",
+        "/blog/desserts-benefits/"
+      ]
+    ],
+    "a": [
+      [
+        "Tracking Wild Yeast",
+        "/blog/wild-yeast/"
+      ],
+      [
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ],
+      [
+        "Desserts with Benefits",
+        "/blog/desserts-benefits/"
+      ]
+    ],
+    "iceland": [
+      [
+        "Hof",
+        "/locations/new-york/"
+      ],
+      [
+        "Reykjavik",
+        "/locations/reykjavik/"
+      ],
+      [
+        "Vik",
+        "/locations/london/"
+      ],
+      [
+        "Selfoss",
+        "/locations/wellington/"
+      ],
+      [
+        "Höfn",
+        "/locations/hofn/"
+      ],
+      [
+        "Akranes",
+        "/locations/akranes/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ]
+    ],
+    "reykjavik": [
+      [
+        "Reykjavik",
+        "/locations/reykjavik/"
+      ]
+    ]
+  },
+  "pages": {
+    "?q=a&page=2": [
+      [
+        "Tracking Wild Yeast",
+        "/blog/wild-yeast/"
+      ],
+      [
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ],
+      [
+        "Desserts with Benefits",
+        "/blog/desserts-benefits/"
+      ]
+    ],
+    "?q=a&page=x": [
+      [
+        "Tracking Wild Yeast",
+        "/blog/wild-yeast/"
+      ],
+      [
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ],
+      [
+        "Desserts with Benefits",
+        "/blog/desserts-benefits/"
+      ]
+    ]
+  },
+  "notice": {
+    "": [
+      "You didn’t search for anything!"
+    ],
+    "?q=zzz": [
+      "No results found"
+    ]
+  }
+}

@@ -11,4 +11,7 @@
 | D8 | 2026-12-14 | `notes/REFERENCES.md`의 문서를 CLAUDE.md 9절에 매핑하고, Playwright MCP를 프로젝트 범위(`.mcp.json`)로 설치한다. Context7 · 비공식 Wagtail MCP는 쓰지 않는다 | 기준 문서를 고정해 탐색 노이즈를 막는다. 화면 확인을 재현 가능하게 한다 |
 | D9 | 2026-12-14 | 아이콘(`wagtailfontawesome`) 처리는 로드맵에서 정한다 — 올린 뒤 실제로 깨지면 같은 판 FontAwesome CSS를 static에 두고 태그만 바꾸는 쪽이 후보 | 실제로 깨지는지 확인하지 않았다(공식 근거는 「가능성이 크다」까지) |
 | D10 | 2026-12-14 | 하네스 구멍 H3 · H4를 지금 막는다: deny `*-p .venv`(끝), ask `manage.py shell` · `dbshell` · `load_initial_data` · `runserver` | 원본 가상환경 · 실제 DB를 바꾸는 길. 대가로 `pip list -p .venv`는 내가 친다 |
+| D11 | 2026-12-14 | 테스트 데이터는 원본 DB 스냅샷(`tests/data/baseline.sqlite3`)을 임시 복사해 그 판의 `migrate` · `update_index`를 돌려 쓴다(`tests/runner.py`) | fixture의 `wagtailsearch.query`가 새 판에서 깨질 수 있다. 올린 뒤에도 테스트를 고치지 않고, 실제 DB 올리기를 미리 검증한다 |
+| D12 | 2026-12-14 | 기대값은 `tests/tools/record_expected.py`가 Wagtail 2.16에서만 한 번 기록한다(셸 쓰기 금지의 예외). 기준점 뒤 다시 돌리지 않는다 | 긴 JSON을 모델이 옮겨 적다 틀리는 위험을 없앤다 |
+| D13 | 2026-12-14 | keep.md 후보 줄(쪽 나누기 둘 · API images · documents · 갤러리 · 사이트맵 · 없는 태그)을 모두 테스트로 고정한다. 원본 버그 둘(화 · 목 closed, 문의 오류 문구는 제목 칸만)은 REG로 지킨다 | 지금 동작을 지킨다(교안 부록 37쪽) |
 | D5 | 2026-12-14 | 진행 순서: `notes/REFERENCES.md`(참조 문서 · MCP) → 3부 하네스(권한 파일 → 스킬 → `harness/CONTRACT.md`) | 「추측」 줄을 공식 문서로 확인한 뒤 하네스를 만든다 |

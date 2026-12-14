@@ -1,0 +1,64 @@
+{
+  "form": {
+    "labels": [
+      "Subject",
+      "Your Name",
+      "Your Email",
+      "Purpose",
+      "Body"
+    ],
+    "purposes": [
+      "Comment",
+      "Question",
+      "Feedback"
+    ]
+  },
+  "valid": {
+    "status": 200,
+    "added": 1,
+    "thanks": [
+      "Thanks!"
+    ],
+    "errors": []
+  },
+  "invalid": {
+    "blank_subject": {
+      "status": 200,
+      "added": 0,
+      "thanks": [],
+      "errors": [
+        "This field is required."
+      ]
+    },
+    "blank_your_name": {
+      "status": 200,
+      "added": 0,
+      "thanks": [],
+      "errors": []
+    },
+    "blank_your_email": {
+      "status": 200,
+      "added": 0,
+      "thanks": [],
+      "errors": []
+    },
+    "blank_purpose": {
+      "status": 200,
+      "added": 0,
+      "thanks": [],
+      "errors": []
+    },
+    "blank_body": {
+      "status": 200,
+      "added": 0,
+      "thanks": [],
+      "errors": []
+    },
+    "bad_email": {
+      "status": 200,
+      "added": 0,
+      "thanks": [],
+      "errors": []
+    }
+  }
+}
