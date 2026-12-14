@@ -239,3 +239,16 @@ S0 ──► S1 ──► S2 ──► S3 ──► S4
 - 리뷰: review.md 「S2」 — 필수 수정 0
 - 판단: D19 · D20
 - 커밋: 이 단계 커밋
+
+### S3 실행 기록 — 2026-12-14
+- 계획 승인: 사람(D18 위임)
+- 바꾼 파일: 새 마이그레이션 `base/0007_alter_formfield_choices_and_more.py` · `blog/0004_alter_blogpagetag_tag.py`(`makemigrations` 생성)
+- 데이터 보존 점검(스냅샷 복사본에 `migrate`): 테이블 71→76. 페이지 31 · 이미지 37 · 문의 2 동일. 줄어든 것: `wagtailsearch_query` 8→없음 · `querydailyhits` 8→없음 (새 `wagtailsearchpromotions_query` 0행) → S4에서 빼 두었다 다시 넣기(D21). `wagtailpagerevision` · 업로드 임시 테이블은 0행이라 손실 없음
+- 전체 회귀: `Ran 29 tests` · `FAILED (failures=2)` (SearchTests q=bread · q=baking)
+- 통과 · 실패 · 미실행: 27 · 2 · 0 — 실패 원인은 2.16 검색 결함(D22). 해결하지 않고 사람 판단으로 남긴다
+- `makemigrations --check --dry-run`: `No changes detected` / check_ids: `[ID] 통과` / `git diff tests-baseline -- tests harness`: 출력 없음
+- 지원 중단 경고(-Wa): 프로젝트 코드에서 나온 것 없음. wagtail/images/models.py:602 `ResourceWarning`(라이브러리 내부)만 있다
+- 기능 보존: 검색 F-SEARCH-001 일부(Bagel · Bammy)가 원본과 다르다(원본 결함 교정)
+- 리뷰: S4 끝 리뷰에 함께(마이그레이션 2개 · 기록뿐)
+- 판단: D21 · D22
+- 커밋: 이 단계 커밋
