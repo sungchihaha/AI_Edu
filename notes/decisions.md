@@ -14,4 +14,6 @@
 | D11 | 2026-12-14 | 테스트 데이터는 원본 DB 스냅샷(`tests/data/baseline.sqlite3`)을 임시 복사해 그 판의 `migrate` · `update_index`를 돌려 쓴다(`tests/runner.py`) | fixture의 `wagtailsearch.query`가 새 판에서 깨질 수 있다. 올린 뒤에도 테스트를 고치지 않고, 실제 DB 올리기를 미리 검증한다 |
 | D12 | 2026-12-14 | 기대값은 `tests/tools/record_expected.py`가 Wagtail 2.16에서만 한 번 기록한다(셸 쓰기 금지의 예외). 기준점 뒤 다시 돌리지 않는다 | 긴 JSON을 모델이 옮겨 적다 틀리는 위험을 없앤다 |
 | D13 | 2026-12-14 | keep.md 후보 줄(쪽 나누기 둘 · API images · documents · 갤러리 · 사이트맵 · 없는 태그)을 모두 테스트로 고정한다. 원본 버그 둘(화 · 목 closed, 문의 오류 문구는 제목 칸만)은 REG로 지킨다 | 지금 동작을 지킨다(교안 부록 37쪽) |
+| D14 | 2026-12-14 | 기준점(`tests-baseline` = `5a1cd9b`)은 내가 시켜 Claude가 커밋 · 태그했다. 그 직후 D6대로 `tests/` 쓰기를 deny로 옮겼다(`Edit` · `Write(/tests/**)` · `*record_expected*`) — CONTRACT H2 해결 | 기준점 뒤 테스트 · 기대값을 지킨다. CONTRACT는 기준점 뒤 고치지 않으므로 여기에 적는다 |
+| D15 | 2026-12-14 | CONTRACT H8 원인: 단독 `git commit` · `git tag`도 deny에 막히지 않았다 → 이 세션이 시작 뒤 만든 권한 파일을 읽지 않은 것으로 본다(추측). Claude를 새로 켜 `/permissions`로 확인한다 | 권한 규칙이 실제로 적용되는지는 새 세션에서만 확인할 수 있다 |
 | D5 | 2026-12-14 | 진행 순서: `notes/REFERENCES.md`(참조 문서 · MCP) → 3부 하네스(권한 파일 → 스킬 → `harness/CONTRACT.md`) | 「추측」 줄을 공식 문서로 확인한 뒤 하네스를 만든다 |

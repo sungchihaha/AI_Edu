@@ -18,8 +18,6 @@
       "Write(/notes/**)"
     ],
     "ask": [
-      "Edit(/tests/expected/**)",
-      "Write(/tests/expected/**)",
       "Edit(/requirements/**)",
       "Edit(/requirements.txt)",
       "Edit(/runtime.txt)",
@@ -63,6 +61,10 @@
       "Bash(git checkout -- *)",
       "PowerShell(git checkout -- *)",
 
+      "Edit(/tests/**)",
+      "Write(/tests/**)",
+      "Bash(*record_expected*)",
+      "PowerShell(*record_expected*)",
       "Bash(*tests/expected*)",
       "PowerShell(*tests\\expected*)",
       "PowerShell(*tests/expected*)",
