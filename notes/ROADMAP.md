@@ -24,6 +24,8 @@
 - 대신 코드 수정을 **위험이 낮고 기계적인 것 → 판단이 필요한 것 → 데이터** 순으로 나눠, 단계마다 독립적으로 확인할 수 있게 한다. 데이터(실제 DB)는 맨 뒤에 둔다 — 되돌리기가 가장 어렵다.
 - 판을 올리는 순간 `requirements/` · `settings/` · 모든 앱의 import가 바뀐다 — 모두 `FEATURE_MAP.md`의 **공용**이라 S1~S3의 회귀는 사실상 전체 실행이다. 선별 실행은 S2 안의 작업 단위(앱 하나씩)에서 먼저 돌려 빨리 실패를 보는 용도로 쓴다.
 - 실패가 너무 많아 원인을 가릴 수 없으면 `tests-baseline`으로 돌아가 판을 나눠 올린다(Wagtail LTS 4.1 → 5.2 → 6.3 → 7.4 → 8.1). 이 결정은 사람이 한다.
+- **교안 부록 39쪽과 순서가 다른 곳:** 부록은 「설치 → 마이그레이션 → 코드 · 템플릿 수정 → 테스트」다. 이 로드맵은 「설치(S1) → 코드(S2) → 마이그레이션(S3) → 테스트(S3)」다. 옛 import(`wagtail.core` · `modeladmin`)가 남아 있으면 Django가 앱을 불러오지 못해 `makemigrations` · `migrate`가 아예 돌지 않기 때문이다(S1 기록의 `check` 실패 원문이 근거). 지키는 것은 같다 — 테스트 · 기대값 · `.venv` · `legacy-start`는 건드리지 않고, 실제 DB는 S4 전까지 올리지 않는다.
+- **교안 부록 40쪽 「올리는 동안 지워지는 데이터」:** 마이그레이션이 테이블을 옮기거나 지우면(예: 검색어 기록 `wagtailsearch.query` → `search_promotions`, 5.0) 데이터가 사라질 수 있다. S3에서 스냅샷 사본에 `migrate`를 돌려 **모든 테이블의 행 수를 전후로 견주고**, 줄어든 테이블이 있으면 S4에서 그 데이터를 빼 두었다가 다시 넣는다.
 
 ## 1. 변경 대상 · 변경하지 않을 대상
 
@@ -135,7 +137,7 @@
 | 선행 조건 | S2 완료 · 커밋 |
 | 해결 대상 | P4(StreamField) · P7(마이그레이션) · P9(새 판의 동작 변화) · P6(색인) |
 | 변경 범위 | `bakerydemo/*/migrations/` 새 파일, 실패 원인에 직접 관련된 앱 코드만 |
-| 작업 | ① `makemigrations --check --dry-run`으로 무엇이 생기는지 보고 사람 승인 → `makemigrations` ② 전체 테스트(러너가 스냅샷 복사 → `migrate` → `update_index`) ③ 실패마다 `analyze-cause` → 앱 코드 수정 → 같은 테스트 → 전체 ④ `-Wa`로 지원 중단 경고 목록을 남긴다 |
+| 작업 | ① `makemigrations --check --dry-run`으로 무엇이 생기는지 보고 사람 승인 → `makemigrations` ② **데이터 보존 점검(부록 40쪽):** 스냅샷을 저장소 밖 임시 파일로 복사 → `.venv312`로 `migrate` → 원본과 **테이블마다 행 수**를 견준 표를 남긴다. 사라지거나 줄어든 데이터가 있으면 S4의 「빼 두었다가 다시 넣기」 목록에 올린다 ③ 전체 테스트(러너가 스냅샷 복사 → `migrate` → `update_index`) ④ 실패마다 `analyze-cause` → 앱 코드 수정 → 같은 테스트 → 전체 ⑤ `-Wa`로 지원 중단 경고 목록을 남긴다 |
 | 근거 | 5.0(`use_json_field` 필수 — 5.0 전 마이그레이션 예외) · 6.0(불필요) · 7.2 · 7.4(Modelsearch · SQLite 순위) · 8.0 · 8.1 릴리스 노트 |
 | 예상 결과 | 대부분 통과. **판단이 필요할 수 있는 곳:** API JSON(`meta` 새 항목), 갤러리 렌디션 이름, 사이트맵 항목, 영업시간 표기 |
 | 완료 조건 | `Ran 29 tests … OK`(skipped 0) · `makemigrations --check --dry-run` → `No changes detected` · `check_ids.py` 통과 · `git diff tests-baseline -- tests harness` 출력 없음 |
@@ -150,8 +152,8 @@
 | 선행 조건 | S3 완료 · 커밋 · S0 백업 있음 · 서버 꺼짐 |
 | 해결 대상 | P4 · P9 최종 확인, K2(☰) |
 | 변경 범위 | `bakerydemodb`(git 밖), `CLAUDE.md` 실행 명령(`.venv` → `.venv312`), `notes/report.md` |
-| 작업 | ① 올리기 전 수(30 · 37 · 2)를 API로 ② `.\.venv312\Scripts\python.exe manage.py migrate`(ask) ③ `update_index`(ask) ④ 올린 뒤 수 비교 ⑤ 서버를 켜고(사람) Playwright로 1부 화면 · 좁은 창 ☰ 확인, 원본(`.venv`, 백업 DB 사본)과 나란히 ⑥ 전체 테스트를 사람이 직접 ⑦ 교안 부록 41쪽 「전후 비교 보고」로 `notes/report.md` |
-| 근거 | 교안 24 · 26쪽, 부록 40 · 41쪽 |
+| 작업 | ① 올리기 전 수(30 · 37 · 2)를 API로, S3 ②에서 줄어든 테이블이 있으면 그 데이터를 저장소 밖으로 빼 둔다(`dumpdata`) ② `.\.venv312\Scripts\python.exe manage.py migrate`(ask) — 뺀 데이터가 있으면 다시 넣는다(`loaddata`) ③ `update_index`(ask) ④ 올린 뒤 수 비교 ⑤ 서버를 켜고(사람) Playwright로 1부 화면 · 좁은 창 ☰ 확인, 원본(`.venv`, 백업 DB 사본)과 나란히 ⑥ 전체 테스트를 사람이 직접 ⑦ 교안 부록 41쪽 「전후 비교 보고」로 `notes/report.md` |
+| 근거 | 교안 24 · 26쪽, 부록 40(실제 DB 올리기) · 41(전후 비교 보고 — 판 · 테스트 · 화면 · 데이터 · 커밋 다섯, 줄마다 명령 출력)쪽 |
 | 예상 결과 | 수 동일 · 화면 동일. API v2는 8.2부터 경고(남은 위험으로 기록) |
 | 완료 조건 | CONTRACT 「완료 기준」 표의 모든 줄이 기대 결과와 같다 · `notes/report.md`에 줄마다 명령 출력 근거 · 사람 커밋 후 `git status` 깨끗 |
 | 되돌리기 | `Copy-Item ..\bakerydemodb.before bakerydemodb -Force` · media 복사본 |
@@ -211,4 +213,17 @@ S0 ──► S1 ──► S2 ──► S3 ──► S4
 - 리뷰: 생략 — 코드 diff 없음
 - 판단: D16
 - 잔여 위험: 이 세션에서 S1을 이어 하면 설치 · 가상환경 · 커밋에 확인 창이 뜨지 않는다
-- 커밋: 이 기록과 함께 (아래)
+- 커밋: `779e5ed`
+
+### S1 실행 기록 — 2026-12-14
+- 계획 승인: 사람(「S4까지 진행하고 제출해 — 물어볼 것은 추천안으로」, 부록 39 · 40쪽에 맞춰 로드맵을 고친 뒤 진행)
+- 바꾼 파일: `requirements/base.txt`(Django `>=6.0,<6.1` · wagtail `>=8.1,<8.2` · django-debug-toolbar `>=9,<10`, wagtailfontawesome · django-dotenv 그대로) · `runtime.txt`(`python-3.12.16`) · 이 로드맵(부록 대조 보완). `.venv312`는 git 밖
+- 설치 결과: `Python 3.12.16` · wagtail 8.1.1 · Django 6.0.11 · django-debug-toolbar 9.0.0 · pillow 13.0.0 · djangorestframework 3.18.3 · django-dotenv 1.4.1 · wagtailfontawesome 1.1.4 / `pip check` → `No broken requirements found.`
+- wagtailfontawesome: 설치는 되지만 import 실패 — `ModuleNotFoundError: No module named 'pkg_resources'` → S2 작업 6을 켠다(D17)
+- `manage.py check`: 실패(예상대로) — `ModuleNotFoundError: No module named 'wagtail.contrib.modeladmin'` → S2 입력
+- 전체 회귀: 미실행 — 까닭: 앱이 아직 못 뜬다(S2 전)
+- 통과 · 실패 · 미실행: 0 · 0 · 29
+- 기능 보존: 해당 없음(앱 코드 변경 없음)
+- 리뷰: 생략 — 의존성 파일 두 줄뿐, S2 끝 리뷰에 함께 넣는다
+- 판단: D17
+- 잔여 위험: 이 세션은 권한 규칙이 걸리지 않는다(D15 · D16)

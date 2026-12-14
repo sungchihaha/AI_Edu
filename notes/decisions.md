@@ -17,4 +17,6 @@
 | D14 | 2026-12-14 | 기준점(`tests-baseline` = `5a1cd9b`)은 내가 시켜 Claude가 커밋 · 태그했다. 그 직후 D6대로 `tests/` 쓰기를 deny로 옮겼다(`Edit` · `Write(/tests/**)` · `*record_expected*`) — CONTRACT H2 해결 | 기준점 뒤 테스트 · 기대값을 지킨다. CONTRACT는 기준점 뒤 고치지 않으므로 여기에 적는다 |
 | D15 | 2026-12-14 | CONTRACT H8 원인: 단독 `git commit` · `git tag`도 deny에 막히지 않았다 → 이 세션이 시작 뒤 만든 권한 파일을 읽지 않은 것으로 본다(추측). Claude를 새로 켜 `/permissions`로 확인한다 | 권한 규칙이 실제로 적용되는지는 새 세션에서만 확인할 수 있다 |
 | D16 | 2026-12-14 | S0을 같은 세션에서 진행했다. 백업은 ROADMAP의 「사람이」 대신 Claude가 만들었다(저장소 밖 새 파일만, 덮어쓰기 없음). deny가 이 세션에 걸리지 않음을 `git push --dry-run`으로 확인했다 | 사람이 「S0 진행해」로 맡겼다. 확인 창 없이 진행된 일은 기록으로 남긴다 |
+| D17 | 2026-12-14 | 아이콘(D9 해소): `wagtailfontawesome`을 빼고, 원본 패키지 1.1.4(MIT)의 `fontawesome.css` · 글꼴을 `bakerydemo/static/wagtailfontawesome/`에 같은 경로로 두어 `head.html`이 같은 `<link>`를 그리게 한다 | Python 3.12에서 `pkg_resources`가 없어 import가 깨진다(S1). 같은 주소 · 같은 파일이라 화면 HTML이 그대로다 |
+| D18 | 2026-12-14 | 사람이 「S4까지 진행하고 제출, 묻지 말고 추천안으로」라고 맡겼다. 이후 판단은 추천안으로 정하고 이 표에 남긴다 | 사람 개입 없이 끝내라는 지시 |
 | D5 | 2026-12-14 | 진행 순서: `notes/REFERENCES.md`(참조 문서 · MCP) → 3부 하네스(권한 파일 → 스킬 → `harness/CONTRACT.md`) | 「추측」 줄을 공식 문서로 확인한 뒤 하네스를 만든다 |
