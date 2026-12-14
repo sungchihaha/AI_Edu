@@ -41,3 +41,8 @@
 
 ## 남은 위험
 API v2는 8.2부터 경고 · 9.0 제거 / 관리 화면 블록 아이콘 `fa-*`는 관리 CSS hook이 없어져 안 보일 수 있음(범위 밖) / `production.py` · 운영 `ManifestStaticFilesStorage`와 `{% static %}`(범위 밖) / 이 세션은 deny 규칙이 걸리지 않았다(D15).
+
+## 제출 — 2026-12-14
+- 제출: 저장소 URL https://github.com/sungchihaha/AI_Edu (public — GitHub API `"visibility": "public"`)
+- 제출 시점 결과 커밋: `94b558f`(검색 재현 D23, `Ran 29 tests` · `OK`) · 기준점 태그 `tests-baseline`(`5a1cd9b`) · `legacy-start` 원격에 있음
+- 완료 조건 넷: 판 · 유저 기능(29/29) · API · 데이터 · 커밋 모두 충족. 좁은 창 ☰ 펼침은 눈으로 보지 않았다
