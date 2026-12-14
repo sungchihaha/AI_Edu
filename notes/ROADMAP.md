@@ -227,3 +227,15 @@ S0 ──► S1 ──► S2 ──► S3 ──► S4
 - 리뷰: 생략 — 의존성 파일 두 줄뿐, S2 끝 리뷰에 함께 넣는다
 - 판단: D17
 - 잔여 위험: 이 세션은 권한 규칙이 걸리지 않는다(D15 · D16)
+
+### S2 실행 기록 — 2026-12-14
+- 계획 승인: 사람(D18 위임)
+- 바꾼 파일: 앱 `*.py` · `wagtail_hooks.py`(Snippet ViewSet) · `settings/base.py` · `dev.py` · `search/views.py` · `head.html` · `requirements/base.txt` · 옛 마이그레이션 11개(import 경로만, D19) · `static/wagtailfontawesome/`(D17) · decisions D19 · D20
+- 전체 회귀: `Ran 29 tests` · `FAILED (failures=2)` (SearchTests q=bread · q=baking — Bagel · Bammy 빠짐)
+- 통과 · 실패 · 미실행: 27 · 2 · 0
+- check: `System check identified no issues (0 silenced).` / check_ids: `[ID] 통과`
+- 옛 이름: `wagtail.core` · `edit_handlers` · `wagtail.search.models` 0건, `modeladmin`은 주석 1건
+- 기능 보존: 검색 2건 실패 → S3. 원인은 라이브러리 동작(2.16이 content_type을 무시)
+- 리뷰: review.md 「S2」 — 필수 수정 0
+- 판단: D19 · D20
+- 커밋: 이 단계 커밋
